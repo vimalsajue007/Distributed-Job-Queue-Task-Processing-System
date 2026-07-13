@@ -19,8 +19,8 @@ Client / Dashboard
         ▼                              ┌──────────────┐
   ┌───────────┐                        │  Worker(s)   │
   │  Database │ ◀───────────────────── │  (N async    │
-  │ (SQLite / │     update status       │  processes)  │
-  │ Postgres) │                        └──────────────┘
+  │ (SQLite)  │     update status       │  processes)  │
+  │           │                        └──────────────┘
   └───────────┘
 ```
 
@@ -190,7 +190,7 @@ redis-server
 cd backend
 python -m venv venv && .\venv\Scripts\Activate.ps1  
 pip install -r requirements.txt
-cp .env.example .env          # defaults to SQLite, localhost Redis
+cp .env          # defaults to SQLite, localhost Redis
 uvicorn app.main:app --reload --port 8000
 
 # 3. Worker(s) — in separate terminals
